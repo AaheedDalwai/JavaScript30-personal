@@ -38,28 +38,58 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
+    let bornIn1500s = inventors.filter(inventor => inventor.year >= 1500 && inventor.year < 1600);
+    // console.table(bornIn1500s);
 
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    let fullNames = inventors.map(inventor => `${inventor.first} ${inventor.last}`);
+    // console.log(fullNames);;
+
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
+    let sortedByBirthYear = inventors.sort((inventorA, inventorB) => inventorA.year - inventorB.year);
+    // console.table(sortedByBirthYear);
 
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
+    let yearsLived = inventors.reduce((totalYears, inventor) => totalYears + inventor.passed - inventor.year, 0);
+    // console.log(yearsLived);
 
     // 5. Sort the inventors by years lived
+    let sortedByAge = inventors.sort((inventorA, inventorB) => (inventorA.passed - inventorA.year) - (inventorB.passed - inventorB.year));
+    // console.table(sortedByAge);
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
 
+    // const category = document.querySelector(".mw-category");
+    // const links = category.querySelectorAll('a');
+
+    // const streets = [];
+    // links.forEach(a => {
+    //   streets.push(a.textContent);
+    // });
+    // const deBouleyards = streets.filter(street => street.includes('de'));
 
     // 7. sort Exercise
     // Sort the people alphabetically by last name
-
+    sortedPeopleByLastName = people.sort((personA, personB) => {
+      if (personA.split(', ')[0] > personB.split(', ')[0]) return 1;
+      else return -1;
+    });
+    // console.log(sortedPeopleByLastName);
     // 8. Reduce Exercise
     // Sum up the instances of each of these
     const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
+
+    const transportTimes = data.reduce((instances, vehicle) => {
+      if (!(vehicle in instances)) instances[vehicle] = 0;
+      instances[vehicle]++;
+      return instances;
+    }, {});
+    // console.log(transportTimes);
 
   </script>
 </body>
